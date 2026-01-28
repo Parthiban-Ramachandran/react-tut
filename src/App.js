@@ -1,25 +1,31 @@
-import logo from './logo.svg';
 import './App.css';
+import UsersList from './screens/users-list/UsersList';
 
-function App() {
+const App = () => {
+
+  const handleClick = () => {
+    console.log('Button clicked');
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="form-container">
+      <form className="form">
+        <input type="text" className="form-input" placeholder="Enter your name" />
+        <input type="email" className="form-input" placeholder="Enter your email" />
+        <input type="password" className="form-input" placeholder="Enter your password" />
+        <input type="number" className="form-input" placeholder="Enter your phone number" />
+        <div className="button-group">
+          <button type="button" className="form-button" onClick={handleClick}>
+            Click me
+          </button>
+          <button type="button" className="form-button" onClick={handleClick}>
+            Click me 2
+          </button>
+        </div>
+      </form>
+      <UsersList />
     </div>
   );
-}
+};
 
 export default App;
